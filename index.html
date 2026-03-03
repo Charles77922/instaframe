@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>instaxframe｜5 秒把照片變成 instax 風格，還能直接沖印＋相框宅配</title>
+  <meta name="description" content="免費上傳一張照片，5 秒內轉換成 instax 風格預覽並下載。想要實體紀念？可加購沖印＋相框，直接寄到家。" />
+  <meta name="theme-color" content="#0B1220" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="instaxframe｜5 秒把照片變成 instax 風格" />
+  <meta property="og:description" content="免費轉換、免費下載。加購沖印＋相框宅配到家。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://example.com/og-instaxframe.jpg" />
+  <meta property="og:url" content="https://example.com" />
+
+  <style>
+    :root{
+      --bg: #0B1220;
+      --card: rgba(255,255,255,.06);
+      --border: rgba(255,255,255,.12);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --faint: rgba(255,255,255,.48);
+      --primary: #6EE7FF;
+      --primary2: #A78BFA;
+      --accent: #22C55E;
+      --danger: #EF4444;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius-sm: 14px;
+      --container: 1120px;
+
+      /* 你偏好小字：base 14px */
+      --fs: 14px;
+      --lh: 1.65;
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC",
+                   "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+      font-size: var(--fs);
+      line-height: var(--lh);
+      color: var(--text);
+      background:
+        radial-gradient(1100px 500px at 15% 10%, rgba(110,231,255,.22), transparent 60%),
+        radial-gradient(900px 450px at 85% 0%, rgba(167,139,250,.22), transparent 55%),
+        radial-gradient(800px 500px at 80% 70%, rgba(34,197,94,.14), transparent 55%),
+        linear-gradient(180deg, #070B14 0%, #0B1220 55%, #070B14 100%);
+    }
+    a{ color: inherit; text-decoration: none; }
+    img{ max-width:100%; display:block; }
+
+    .container{
+      width: min(100% - 40px, var(--container));
+      margin: 0 auto;
+    }
+
+    /* Top Nav */
+    .nav{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(11,18,32,.85) 0%, rgba(11,18,32,.55) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 0;
+      gap: 14px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight: 800;
+      letter-spacing:.2px;
+    }
+    .logo{
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(110,231,255,.95), rgba(167,139,250,.95));
+      box-shadow: 0 12px 30px rgba(110,231,255,.16);
+    }
+    .nav-links{
+      display:flex;
+      gap: 16px;
+      align-items:center;
+      color: var(--muted);
+    }
+    .nav-links a{
+      padding: 8px 10px;
+      border-radius: 10px;
+      transition: .2s ease;
+    }
+    .nav-links a:hover{ background: rgba(255,255,255,.06); color: var(--text); }
+    .nav-cta{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+    }
+
+    /* Buttons */
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      cursor:pointer;
+      transition: .2s ease;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.07); }
+    .btn.primary{
+      border: 1px solid rgba(110,231,255,.28);
+      background: linear-gradient(135deg, rgba(110,231,255,.22), rgba(167,139,250,.18));
+      box-shadow: 0 18px 50px rgba(110,231,255,.10);
+    }
+    .btn.success{
+      border: 1px solid rgba(34,197,94,.32);
+      background: linear-gradient(135deg, rgba(34,197,94,.20), rgba(110,231,255,.12));
+    }
+    .btn.small{ padding: 8px 12px; border-radius: 11px; font-size: 13px; }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255,255,255,.04);
+      font-size: 12.5px;
+    }
+    .dot{
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 999px;
+      box-shadow: 0 0 0 4px rgba(34,197,94,.12);
+    }
+
+    /* Hero */
+    .hero{ padding: 52px 0 24px; }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 22px;
+      align-items: start;
+    }
+    h1{
+      font-size: clamp(26px, 3.2vw, 44px);
+      line-height: 1.12;
+      margin: 12px 0 10px;
+      letter-spacing: -0.4px;
+    }
+    .lead{
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0 0 16px;
+      max-width: 60ch;
+    }
+    .hero-actions{ display:flex; flex-wrap:wrap; gap: 10px; margin: 16px 0 12px; }
+    .hero-proof{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      margin-top: 12px;
+      color: var(--faint);
+      font-size: 12.5px;
+    }
+
+    /* Panel */
+    .panel{
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .panel-inner{ padding: 16px; }
+    .panel-title{ font-weight: 800; margin: 0 0 8px; }
+    .panel-sub{ color: var(--muted); margin: 0 0 12px; }
+
+    .preview-wrap{
+      border: 1px dashed rgba(255,255,255,.22);
+      border-radius: 16px;
+      background: rgba(255,255,255,.03);
+      padding: 12px;
+    }
+    .preview-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items:start;
+    }
+    .mini{
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(255,255,255,.04);
+      padding: 10px;
+    }
+    .mini h4{ margin: 0 0 8px; font-size: 13px; color: var(--faint); font-weight: 700; }
+    .mini .imgbox{
+      width:100%;
+      aspect-ratio: 1/1;
+      border-radius: 12px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+      overflow:hidden;
+      display:grid; place-items:center;
+    }
+    canvas{ width:100%; height:100%; display:block; }
+    .hint{
+      margin-top: 10px;
+      color: var(--faint);
+      font-size: 12.5px;
+    }
+
+    /* Sections */
+    section{ padding: 44px 0; }
+    .section-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+    .section-head h2{ margin:0; font-size: 20px; letter-spacing: -0.2px; }
+    .section-head p{ margin:0; color: var(--muted); max-width: 66ch; }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .card{
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.04);
+      padding: 16px;
+      transition: .2s ease;
+    }
+    .card:hover{ transform: translateY(-2px); background: rgba(255,255,255,.06); }
+    .icon{
+      width: 38px; height: 38px;
+      border-radius: 14px;
+      display:grid; place-items:center;
+      background: linear-gradient(135deg, rgba(110,231,255,.18), rgba(167,139,250,.14));
+      border: 1px solid rgba(255,255,255,.10);
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+    .card h3{ margin: 0 0 6px; font-size: 15px; }
+    .card p{ margin: 0; color: var(--muted); }
+
+    /* How it works */
+    .steps{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .step{
+      display:flex;
+      gap: 12px;
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+    }
+    .step .num{
+      width: 30px; height: 30px;
+      border-radius: 10px;
+      display:grid; place-items:center;
+      background: rgba(110,231,255,.14);
+      border: 1px solid rgba(110,231,255,.18);
+      font-weight: 800;
+    }
+    .step h4{ margin: 0 0 4px; font-size: 15px; }
+    .step p{ margin: 0; color: var(--muted); }
+
+    /* Pricing */
+    .pricing{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .price{
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.04);
+      padding: 16px;
+      position: relative;
+      overflow:hidden;
+    }
+    .price.featured{
+      background: linear-gradient(180deg, rgba(110,231,255,.10), rgba(167,139,250,.07));
+      border-color: rgba(110,231,255,.26);
+      box-shadow: 0 24px 70px rgba(110,231,255,.12);
+    }
+    .badge{
+      position:absolute;
+      top: 12px; right: 12px;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(110,231,255,.28);
+      background: rgba(110,231,255,.12);
+      color: var(--text);
+    }
+    .price h3{ margin:0 0 6px; }
+    .price .desc{ margin:0 0 12px; color: var(--muted); }
+    .money{ display:flex; align-items:flex-end; gap: 8px; margin: 12px 0; }
+    .money b{ font-size: 30px; line-height: 1; }
+    .money span{ color: var(--muted); font-size: 12.5px; padding-bottom: 4px; }
+    .ul{
+      list-style:none; padding:0; margin: 12px 0 0;
+      display:grid; gap: 8px; color: var(--muted); font-size: 13px;
+    }
+    .ul li{ display:flex; gap: 8px; }
+    .check{
+      width: 18px; height: 18px;
+      border-radius: 6px;
+      display:grid; place-items:center;
+      background: rgba(34,197,94,.14);
+      border: 1px solid rgba(34,197,94,.22);
+      color: rgba(255,255,255,.88);
+      flex: 0 0 auto;
+      margin-top: 2px;
+      font-size: 12px;
+    }
+
+    /* FAQ */
+    .faq{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    details{
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.04);
+      padding: 14px 14px;
+    }
+    summary{
+      cursor:pointer;
+      font-weight: 800;
+      list-style:none;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    .faq p{ margin: 10px 0 0; color: var(--muted); }
+
+    /* CTA */
+    .cta{
+      padding: 22px;
+      border-radius: calc(var(--radius) + 6px);
+      border: 1px solid rgba(110,231,255,.22);
+      background: linear-gradient(135deg, rgba(110,231,255,.12), rgba(167,139,250,.10));
+      box-shadow: 0 30px 90px rgba(110,231,255,.10);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .cta h3{ margin:0 0 6px; font-size: 18px; }
+    .cta p{ margin:0; color: var(--muted); max-width: 68ch; }
+    .cta form{ display:flex; gap: 10px; flex-wrap:wrap; align-items:center; }
+    input, select{
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text);
+      outline:none;
+      font-size: 13px;
+    }
+    input::placeholder{ color: rgba(255,255,255,.42); }
+    .row{ display:flex; gap:10px; flex-wrap:wrap; }
+
+    footer{
+      padding: 26px 0 40px;
+      color: var(--faint);
+      border-top: 1px solid var(--border);
+      margin-top: 26px;
+    }
+    .foot{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .foot a{ color: var(--faint); }
+    .foot a:hover{ color: var(--text); }
+
+    /* Modal */
+    .modal-backdrop{
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      z-index: 100;
+    }
+    .modal{
+      width: min(980px, 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      box-shadow: 0 30px 120px rgba(0,0,0,.55);
+      overflow:hidden;
+    }
+    .modal-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+    }
+    .modal-head b{ font-size: 14px; }
+    .modal-body{ padding: 16px; }
+    .modal-grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 14px;
+      align-items:start;
+    }
+    .frame-options{
+      display:grid;
+      gap: 10px;
+    }
+    .opt{
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(255,255,255,.04);
+      padding: 12px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 10px;
+    }
+    .opt b{ display:block; margin-bottom: 4px; }
+    .opt small{ color: var(--muted); display:block; }
+    .pill{
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-size: 12px;
+      white-space:nowrap;
+    }
+    .total{
+      border: 1px solid rgba(110,231,255,.22);
+      border-radius: 16px;
+      background: rgba(110,231,255,.08);
+      padding: 12px;
+      margin-top: 10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .preview-grid{ grid-template-columns: 1fr; }
+      .grid-3{ grid-template-columns: 1fr; }
+      .pricing{ grid-template-columns: 1fr; }
+      .steps{ grid-template-columns: 1fr; }
+      .faq{ grid-template-columns: 1fr; }
+      .nav-links{ display:none; }
+      .modal-grid{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="回到頂部true"></span>
+        <span>instaxframe</span>
+      </a>
+
+      <div class="nav-links" aria-label="導覽">
+        #features特色</a>
+        #how流程</a>
+        #pricing定價</a>
+        #faqFAQ</a>
+      </div>
+
+      <div class="nav-cta">
+        #pricing加購方案</a>
+        #try免費試玩</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="chip"><span class="dot"></span> 免費上傳一張照片，5 秒內轉成 instax 風格預覽</span>
+        <h1>把你的照片變成「拍立得感」<br/>免費、快速，還能一鍵沖印＋相框宅配。</h1>
+        <p class="lead">
+          instaxframe 讓你先<strong>免費</strong>體驗：上傳 → 5 秒生成 → 免費下載。
+          想把回憶變成實體？直接加購「沖印＋相框」，我們幫你寄到家。
+        </p>
+
+        <div class="hero-actions">
+          #try立即免費上傳 →</a>
+          <button class="btn" onclick="openOrderModal()">直接沖印＋相框</button>
+          #pricing看加購價格</a>
+        </div>
+
+        <div class="hero-proof">
+          <span>✓ 免費轉換 & 免費下載</span>
+          <span>✓ 免註冊也能試玩</span>
+          <span>✓ 相框宅配到家</span>
+          <span>✓ 我們不販售你的照片</span>
+        </div>
+
+        <p style="margin:12px 0 0; color:var(--faint); font-size:12.5px;">
+          *「instax」為第三方品牌名；本服務為風格化工具，非官方合作或授權（示意聲明，可依你法務調整）。
+        </p>
+      </div>
+
+      <!-- Right Panel: Try -->
+      <aside id="try" class="panel" aria-label="上傳與預覽">
+        <div class="panel-inner">
+          <p class="panel-title">免費試玩（示意版）</p>
+          <p class="panel-sub">上傳一張照片 → 生成「拍立得風」預覽 → 可下載。</p>
+
+          <div class="row" style="margin-bottom:10px;">
+            <input id="file" type="file" accept="image/*" />
+            <button class="btn primary" onclick="generateInstax()">5 秒生成</button>
+          </div>
+
+          <div class="preview-wrap">
+            <div class="preview-grid">
+              <div class="mini">
+                <h4>原圖</h4>
+                <div class="imgbox">
+                  <canvas id="c1" width="720" height="720" aria-label="原圖預覽"></canvas>
+                </div>
+              </div>
+              <div class="mini">
+                <h4>instax 風格</h4>
+                <div class="imgbox">
+                  <canvas id="c2" width="720" height="900" aria-label="instax風格預覽"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="row" style="margin-top:10px;">
+              <button class="btn" onclick="downloadPNG()">免費下載 PNG</button>
+              <button class="btn success" onclick="openOrderModal()">印出來＋相框宅配</button>
+            </div>
+            <div class="hint" id="hint">
+              提示：這裡是前端示意濾鏡。接上你的後端生成 API 後，就能達到你真正的 instax 風格效果。
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- FEATURES -->
+  <section id="features" aria-label="特色">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>免費試玩把門檻降到最低，加購把回憶變現</h2>
+          <p>你用「免費 5 秒生成」獲取大量使用者，再用「沖印＋相框」承接高意圖需求。</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon" aria-hidden="true">🖼️</div>
+          <h3>免費上傳 → 免費預覽</h3>
+          <p>先讓用戶看到「想要的樣子」。這一步不收費，降低摩擦、提高分享。</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">⚡</div>
+          <h3>5 秒內完成轉換</h3>
+          <p>即時回饋是關鍵：越快產出，越容易形成「再試一張」的循環。</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">📦</div>
+          <h3>一鍵沖印＋相框宅配</h3>
+          <p>轉換後立刻承接「實體紀念」需求：送禮、紀念日、情侶、親子、寵物都適用。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how" aria-label="流程">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>使用流程</h2>
+          <p>把轉換路徑寫死：免費體驗 → 看見成果 → 立即加購。</p>
+        </div>
+        <button class="btn primary" onclick="openOrderModal()">我想直接沖印 →</button>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <h4>上傳照片（免費）</h4>
+            <p>免註冊也能試玩。你也可以在這裡加「登入」做留存。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <h4>5 秒生成 instax 風格（免費）</h4>
+            <p>讓用戶立刻看到效果，降低不確定性（最重要）。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <h4>免費下載 or 加購實體</h4>
+            <p>免費下載帶來分享與口碑；加購沖印＋相框承接付費意圖。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <div>
+            <h4>宅配到家（付費）</h4>
+            <p>完成感很強：把數位回憶變成可擺放、可送禮的實體物。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" aria-label="定價">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>加購定價（可直接改成你的真實成本/毛利）</h2>
+          <p>建議：用「單張 + 相框」做低門檻，再用「套組」拉高客單。</p>
+        </div>
+      </div>
+
+      <div class="pricing">
+        <div class="price">
+          <h3>數位版</h3>
+          <p class="desc">先免費體驗與下載</p>
+          <div class="money"><b>NT$ 0</b><span>/ 張</span></div>
+          #try免費上傳</a>
+          <ul class="ul">
+            <li><span class="check">✓</span> 5 秒生成預覽</li>
+            <li><span class="check">✓</span> 免費下載 PNG</li>
+            <li><span class="check">✓</span> 可分享連結（可做）</li>
+          </ul>
+        </div>
+
+        <div class="price featured">
+          <span class="badge">主推</span>
+          <h3>沖印＋相框</h3>
+          <p class="desc">最適合送禮/擺放</p>
+          <div class="money"><b>NT$ 299</b><span>/ 組 起</span></div>
+          <button class="btn success" onclick="openOrderModal()" style="width:100%">立即下單</button>
+          <ul class="ul">
+            <li><span class="check">✓</span> 高品質輸出（可標規格）</li>
+            <li><span class="check">✓</span> 多款相框可選</li>
+            <li><span class="check">✓</span> 宅配到家</li>
+            <li><span class="check">✓</span> 可加購祝福卡（可選）</li>
+          </ul>
+        </div>
+
+        <div class="price">
+          <h3>套組（多張）</h3>
+          <p class="desc">提高客單價 & 禮品感</p>
+          <div class="money"><b>NT$ 799</b><span>/ 3-5 組</span></div>
+          <button class="btn" onclick="openOrderModal()" style="width:100%">選套組</button>
+          <ul class="ul">
+            <li><span class="check">✓</span> 多張沖印更划算</li>
+            <li><span class="check">✓</span> 送禮/活動紀念</li>
+            <li><span class="check">✓</span> 可團購（可做）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-label="常見問題">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>FAQ</h2>
+          <p>把用戶最在意的「隱私、版權、配送、品質」先講清楚，轉換率會差很多。</p>
+        </div>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>生成與下載真的免費嗎？ <span style="color:var(--muted)">＋</span></summary>
+          <p>是的：上傳一張照片、生成預覽、下載數位檔都免費。你只有在「沖印＋相框宅配」才會付款。</p>
+        </details>
+        <details>
+          <summary>照片會被保存或拿去訓練嗎？ <span style="color:var(--muted)">＋</span></summary>
+          <p>建議在正式版清楚寫：是否儲存、儲存多久、用途是什麼、如何刪除。若你採「即時處理後刪除」可當作賣點。</p>
+        </details>
+        <details>
+          <summary>多久可以收到？ <span style="color:var(--muted)">＋</span></summary>
+          <p>示意：下單後 1–2 個工作天製作，3–5 個工作天到貨（依地區/物流調整）。</p>
+        </details>
+        <details>
+          <summary>「instax」是官方嗎？ <span style="color:var(--muted)">＋</span></summary>
+          <p>本服務為風格化工具，非官方合作或授權。請避免使用官方 Logo 或讓人誤認為官方。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" aria-label="行動呼籲">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h3>你已經看到效果了，下一步把回憶變成實體</h3>
+          <p>選相框、填地址、完成付款，就等包裹送到家。你也可以先留下 Email，收到優惠/開站通知（示意）。</p>
+        </div>
+
+        <form onsubmit="return captureLead(event)" aria-label="Email 表單">
+          <input id="email" name="email" type="email" placeholder="你的 Email（接收優惠/通知）" required />
+          <button class="btn primary" type="submit">訂閱通知 →</button>
+          <button class="btn success" type="button" onclick="openOrderModal()">直接下單</button>
+        </form>
+      </div>
+
+      <p id="leadMsg" style="margin:12px 0 0; color:var(--faint); font-size:12.5px;"></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot">
+      <div>
+        <div class="brand" style="gap:10px; margin-bottom:8px;">
+          <span class="logo" aria-hidden="true"></span>
+          <span>instaxframe</span>
+        </div>
+        <div style="color:var(--faint); font-size:12.5px;">
+          © <span id="year"></span> instaxframe｜保留一切權利
+        </div>
+        <div style="margin-top:8px; color:var(--faint); font-size:12.5px; max-width: 72ch;">
+          免責聲明：本網站提供影像風格化與列印服務。「instax」為第三方商標，本站非其官方或授權合作夥伴。
+        </div>
+      </div>
+
+      <div style="display:flex; gap:14px; flex-wrap:wrap;">
+        <a href="#features      #pricing定價</a>
+        <a href</a>
+        #top回到頂部</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ORDER MODAL -->
+  <div id="backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="沖印＋相框下單">
+    <div class="modal">
+      <div class="modal-head">
+        <b>沖印＋相框宅配（示意結帳）</b>
+        <button class="btn small" onclick="closeOrderModal()">關閉</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-grid">
+          <div class="card" style="margin:0;">
+            <div class="icon" aria-hidden="true">🧾</div>
+            <h3 style="margin:0 0 6px;">選擇你的相框</h3>
+            <p style="margin:0; color:var(--muted);">這裡是結帳前的關鍵：讓用戶「看見實體」並快速決策。</p>
+
+            <div class="frame-options" style="margin-top:12px;">
+              <div class="opt">
+                <div>
+                  <b>極簡白框</b>
+                  <small>適合任何空間，送禮不出錯</small>
+                </div>
+                <label class="pill"><input type="radio" name="frame" value="white" checked onchange="recalc()"> +NT$ 149</label>
+              </div>
+
+              <div class="opt">
+                <div>
+                  <b>原木框</b>
+                  <small>溫暖質感，親子/寵物超搭</small>
+                </div>
+                <label class="pill"><input type="radio" name="frame" value="wood" onchange="recalc()"> +NT$ 199</label>
+              </div>
+
+              <div class="opt">
+                <div>
+                  <b>黑金質感框</b>
+                  <small>更有存在感，適合紀念日</small>
+                </div>
+                <label class="pill"><input type="radio" name="frame" value="blackgold" onchange="recalc()"> +NT$ 249</label>
+              </div>
+
+              <div class="row">
+                <label class="pill">張數：
+                  <select id="qty" onchange="recalc()">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="5">5</option>
+                  </select>
+                </label>
+                <label class="pill">加購祝福卡：
+                  <select id="cardOpt" onchange="recalc()">
+                    <option value="0">不需要</option>
+                    <option value="49">需要（+49）</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="total">
+                <span>預估總價（示意）</span>
+                <b id="totalPrice">NT$ 299</b>
+              </div>
+
+              <div class="row" style="margin-top:10px;">
+                <button class="btn primary" onclick="mockCheckout()">前往付款 →</button>
+                <button class="btn" onclick="closeOrderModal()">我再想想</button>
+              </div>
+
+              <p style="margin:10px 0 0; color:var(--faint); font-size:12.5px;">
+                *此為示意結帳 UI。正式版可串接 Stripe/綠界/藍新/Shopline 等。
+              </p>
+            </div>
+          </div>
+
+          <div class="card" style="margin:0;">
+            <div class="icon" aria-hidden="true">🖼️</div>
+            <h3 style="margin:0 0 6px;">你的預覽</h3>
+            <p style="margin:0; color:var(--muted);">這裡放生成後的圖，強化「現在就下單」的衝動。</p>
+
+            <div style="margin-top:12px; border:1px solid var(--border); border-radius:16px; overflow:hidden;">
+              <canvas id="c3" width="720" height="900" style="display:block; width:100%; height:auto;"></canvas>
+            </div>
+
+            <div style="margin-top:10px; color:var(--faint); font-size:12.5px;">
+              下單後將以高解析檔製作（若你有後端可提供更高解析）。
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 年份
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // 平滑捲動
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener("click", (e) => {
+        const id = a.getAttribute("href");
+        if (!id || id === "#") return;
+        const el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    // ---------- Demo: Simple instax-like styling on canvas (front-end mock) ----------
+    const c1 = document.getElementById('c1');
+    const c2 = document.getElementById('c2');
+    const c3 = document.getElementById('c3');
+    const ctx1 = c1.getContext('2d');
+    const ctx2 = c2.getContext('2d');
+    const ctx3 = c3.getContext('2d');
+
+    let lastImage = null;      // HTMLImageElement
+    let lastRendered = null;   // dataURL for download
+
+    // Draw placeholder
+    function drawPlaceholder(){
+      [ctx1, ctx2].forEach((ctx, i) => {
+        const w = i===0 ? c1.width : c2.width;
+        const h = i===0 ? c1.height: c2.height;
+        ctx.clearRect(0,0,w,h);
+        ctx.fillStyle = "rgba(255,255,255,.04)";
+        ctx.fillRect(0,0,w,h);
+        ctx.strokeStyle = "rgba(255,255,255,.18)";
+        ctx.strokeRect(18,18,w-36,h-36);
+        ctx.fillStyle = "rgba(255,255,255,.55)";
+        ctx.font = "700 22px ui-sans-serif, system-ui";
+        ctx.fillText(i===0 ? "上傳照片後顯示原圖" : "生成後顯示 instax 風格", 34, 64);
+        ctx.fillStyle = "rgba(255,255,255,.40)";
+        ctx.font = "14px ui-sans-serif, system-ui";
+        ctx.fillText("（此為前端示意，可接後端模型）", 34, 92);
+      });
+      ctx3.clearRect(0,0,c3.width,c3.height);
+      ctx3.fillStyle = "rgba(255,255,255,.04)";
+      ctx3.fillRect(0,0,c3.width,c3.height);
+      ctx3.fillStyle = "rgba(255,255,255,.45)";
+      ctx3.font = "700 18px ui-sans-serif, system-ui";
+      ctx3.fillText("下單預覽（生成後同步）", 28, 54);
+    }
+    drawPlaceholder();
+
+    // Load image to canvas
+    function loadFileToImage(file){
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Fit & crop to square for original preview
+    function drawCover(ctx, img, x, y, w, h){
+      const ir = img.width / img.height;
+      const r = w / h;
+      let sw, sh, sx, sy;
+      if(ir > r){
+        sh = img.height;
+        sw = sh * r;
+        sx = (img.width - sw) / 2;
+        sy = 0;
+      }else{
+        sw = img.width;
+        sh = sw / r;
+        sx = 0;
+        sy = (img.height - sh) / 2;
+      }
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    // A light "instant film" look (mock): warm tone + contrast + vignette + grain + border
+    function renderInstaxStyle(img){
+      // Canvas sizes
+      const W = c2.width;      // 720
+      const H = c2.height;     // 900  (instax-like with bottom border)
+      const photoW = Math.round(W * 0.86);
+      const photoH = Math.round(W * 0.86); // square photo area
+      const padX = Math.round((W - photoW) / 2);
+      const padTop = Math.round(H * 0.07);
+      const padBottom = Math.round(H * 0.16);
+
+      // Background (white frame)
+      ctx2.clearRect(0,0,W,H);
+      ctx2.fillStyle = "rgba(250,250,250,1)";
+      ctx2.fillRect(0,0,W,H);
+
+      // Photo area
+      const px = padX, py = padTop, pw = photoW, ph = photoH;
+
+      // Draw photo
+      ctx2.save();
+      ctx2.beginPath();
+      const r = 18;
+      roundRect(ctx2, px, py, pw, ph, r);
+      ctx2.clip();
+      drawCover(ctx2, img, px, py, pw, ph);
+      ctx2.restore();
+
+      // Apply image effects via pixel manipulation on photo area
+      const imageData = ctx2.getImageData(px, py, pw, ph);
+      const d = imageData.data;
+
+      // Precompute for vignette
+      const cx = pw/2, cy = ph/2;
+      const maxDist = Math.sqrt(cx*cx + cy*cy);
+
+      for(let i=0; i<d.length; i+=4){
+        let r0 = d[i], g0 = d[i+1], b0 = d[i+2];
+
+        // Contrast & slight fade
+        // contrast factor ~ 1.08 and fade towards 240
+        r0 = (r0 - 128) * 1.08 + 128;
+        g0 = (g0 - 128) * 1.06 + 128;
+        b0 = (b0 - 128) * 1.02 + 128;
+
+        // Warm tone
+        r0 += 10; g0 += 4; b0 -= 6;
+
+        // Slight lift shadows
+        r0 = r0 * 0.98 + 240 * 0.02;
+        g0 = g0 * 0.98 + 238 * 0.02;
+        b0 = b0 * 0.98 + 236 * 0.02;
+
+        // Grain (subtle)
+        const noise = (Math.random() - 0.5) * 12;
+        r0 += noise; g0 += noise; b0 += noise;
+
+        // Vignette based on position
+        const pIndex = i/4;
+        const x = pIndex % pw;
+        const y = Math.floor(pIndex / pw);
+        const dist = Math.sqrt((x-cx)**2 + (y-cy)**2);
+        const vig = 1 - (dist / maxDist) * 0.18;
+        r0 *= vig; g0 *= vig; b0 *= vig;
+
+        // Clamp
+        d[i] = clamp(r0);
+        d[i+1] = clamp(g0);
+        d[i+2] = clamp(b0);
+        d[i+3] = 255;
+      }
+      ctx2.putImageData(imageData, px, py);
+
+      // Subtle shadow for photo
+      ctx2.save();
+      ctx2.shadowColor = "rgba(0,0,0,.18)";
+      ctx2.shadowBlur = 24;
+      ctx2.shadowOffsetY = 10;
+      ctx2.strokeStyle = "rgba(0,0,0,.05)";
+      ctx2.lineWidth = 1;
+      roundRect(ctx2, px, py, pw, ph, r);
+      ctx2.stroke();
+      ctx2.restore();
+
+      // Caption (optional)
+      ctx2.fillStyle = "rgba(20,20,20,.72)";
+      ctx2.font = "600 20px ui-sans-serif, system-ui";
+      ctx2.fillText("instaxframe", padX, H - padBottom/2);
+
+      // Copy to c3 (order preview)
+      ctx3.clearRect(0,0,c3.width,c3.height);
+      ctx3.drawImage(c2, 0, 0, c3.width, c3.height);
+
+      lastRendered = c2.toDataURL("image/png");
+    }
+
+    function clamp(v){ return Math.max(0, Math.min(255, v)); }
+    function roundRect(ctx, x, y, w, h, r){
+      ctx.beginPath();
+      ctx.moveTo(x+r, y);
+      ctx.arcTo(x+w, y, x+w, y+h, r);
+      ctx.arcTo(x+w, y+h, x, y+h, r);
+      ctx.arcTo(x, y+h, x, y, r);
+      ctx.arcTo(x, y, x+w, y, r);
+      ctx.closePath();
+    }
+
+    async function generateInstax(){
+      const fileInput = document.getElementById("file");
+      const hint = document.getElementById("hint");
+
+      if(!fileInput.files || !fileInput.files[0]){
+        hint.style.color = "rgba(239,68,68,.9)";
+        hint.textContent = "請先選擇一張照片。";
+        return;
+      }
+
+      hint.style.color = "rgba(255,255,255,.48)";
+      hint.textContent = "生成中…（示意：1-2 秒）";
+
+      try{
+        const img = await loadFileToImage(fileInput.files[0]);
+        lastImage = img;
+
+        // Draw original square preview
+        ctx1.clearRect(0,0,c1.width,c1.height);
+        drawCover(ctx1, img, 0, 0, c1.width, c1.height);
+
+        // Fake "5 seconds" feeling but keep UX snappy
+        await new Promise(r => setTimeout(r, 900));
+
+        // Render style
+        renderInstaxStyle(img);
+
+        hint.style.color = "rgba(34,197,94,.9)";
+        hint.textContent = "完成！你可以免費下載，或直接沖印＋相框宅配。";
+        // Hook: track event
+        track("generated_preview", { method: "frontend_mock" });
+      }catch(err){
+        hint.style.color = "rgba(239,68,68,.9)";
+        hint.textContent = "讀取失敗，請換一張照片試試。";
+        console.error(err);
+      }
+    }
+
+    function downloadPNG(){
+      if(!lastRendered){
+        alert("請先生成 instax 風格預覽。");
+        return;
+      }
+      const a = document.createElement("a");
+      a.href = lastRendered;
+      a.download = "instaxframe.png";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      track("download_free", {});
+    }
+
+    // ---------- Modal (Order) ----------
+    function openOrderModal(){
+      document.getElementById("backdrop").style.display = "flex";
+      recalc();
+      track("open_order_modal", {});
+    }
+    function closeOrderModal(){
+      document.getElementById("backdrop").style.display = "none";
+      track("close_order_modal", {});
+    }
+    // close on backdrop click
+    document.getElementById("backdrop").addEventListener("click", (e) => {
+      if(e.target.id === "backdrop") closeOrderModal();
+    });
+
+    function recalc(){
+      const qty = parseInt(document.getElementById("qty").value, 10);
+      const card = parseInt(document.getElementById("cardOpt").value, 10);
+
+      const frame = document.querySelector('input[name="frame"]:checked')?.value || "white";
+      const basePrint = 150; // 印刷基礎（示意）
+      const framePrice = frame === "white" ? 149 : frame === "wood" ? 199 : 249;
+
+      // 例：每張沖印 + 相框（可改成：1 個相框配 1 張；或套組）
+      const total = qty * (basePrint + framePrice) + card;
+
+      document.getElementById("totalPrice").textContent = "NT$ " + total.toLocaleString("zh-Hant");
+      return total;
+    }
+
+    function mockCheckout(){
+      // In production: redirect to Stripe/ECpay/NewebPay etc.
+      const total = recalc();
+      alert("（示意）即將前往付款。總價：" + total + " 元");
+      track("checkout_click", { total });
+    }
+
+    // ---------- Lead capture (mock) ----------
+    function captureLead(e){
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const msg = document.getElementById("leadMsg");
+
+      msg.style.color = "rgba(34,197,94,.9)";
+      msg.textContent = "已訂閱（示意）。你可以把這段改成串接 Mailchimp / Brevo / Google Sheet / API。";
+      e.target.reset();
+      track("lead_submit", { email_present: !!email });
+      return false;
+    }
+
+    // ---------- Analytics hook ----------
+    // Replace with GA4 / Meta Pixel / TikTok Pixel
+    function track(eventName, payload){
+      // console.log("[track]", eventName, payload);
+      // Example GA4:
+      // gtag('event', eventName, payload);
+    }
+  </script>
+</body>
+</html>
